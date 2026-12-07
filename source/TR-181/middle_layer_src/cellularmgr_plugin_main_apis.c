@@ -41,6 +41,7 @@
 #include "cellularmgr_cellular_internal.h"
 #include "cellularmgr_global.h"
 #include "cellularmgr_utils.h"
+#include "cellularmgr_cellular_webconfig_api.h"
 #include "syscfg/syscfg.h"
 #include <sysevent/sysevent.h>
 #if RBUS_BUILD_FLAG_ENABLE

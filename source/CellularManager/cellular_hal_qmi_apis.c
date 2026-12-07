@@ -22,9 +22,11 @@
  * for details of the libqmi APIs.
 */
 
+#define _GNU_SOURCE
 #include "cellular_hal_qmi_apis.h"
 #include <unistd.h>
 #include "secure_wrapper.h"
+#include <sys/syscall.h>
 
 /**********************************************************************
                 CONSTANT DEFINITIONS
@@ -4033,7 +4035,7 @@ int cellular_hal_qmi_set_modem_network_operation( NASAttachDetachOperation_t net
                                        input,
                                        10,
                                        NULL,
-                                       cellular_hal_set_qmi_modem_network_operation,
+                                       (GAsyncReadyCallback)cellular_hal_set_qmi_modem_network_operation,
                                        (void*)network_operation);
         qmi_message_nas_attach_detach_input_unref (input);
         return RETURN_OK;
@@ -4208,8 +4210,8 @@ set_current_capabilities_set_technology_preference_cb (QmiClientNas *client,
     GError                                     *error = NULL;
     char *preferred_rat  = (char*) user_data;
     ContextNASInfo   *nasCtx = &(gpstQMIContext->nasCtx);
-    output = qmi_client_nas_get_technology_preference_finish (client, res, &error);
-
+    QmiMessageNasGetTechnologyPreferenceOutput *output_get = qmi_client_nas_get_technology_preference_finish (client, res, &error);
+    if(output_get) qmi_message_nas_get_technology_preference_output_unref(output_get);
     output = qmi_client_nas_set_technology_preference_finish (client, res, &error);
     if (!output || !qmi_message_nas_set_technology_preference_output_get_result (output, &error)) {
         g_clear_error (&error);
@@ -4260,7 +4262,7 @@ int cellular_hal_qmi_set_preferred_radio_technology (char *preferred_rat)
          input = qmi_message_nas_set_technology_preference_input_new ();
          qmi_message_nas_set_technology_preference_input_set_current (input, pref, QMI_NAS_PREFERENCE_DURATION_PERMANENT, NULL);
 
-         qmi_client_nas_set_technology_preference (nasCtx->nasClient, input, 5, NULL,
+         qmi_client_nas_set_technology_preference (QMI_CLIENT_NAS(nasCtx->nasClient), input, 5, NULL,
                                                    (GAsyncReadyCallback)set_current_capabilities_set_technology_preference_cb,
                                                    preferred_rat_local);
          qmi_message_nas_set_technology_preference_input_unref (input);

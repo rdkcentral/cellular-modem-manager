@@ -3116,7 +3116,7 @@ UiccSlot_Synchronize
             ( uiTotalSlots > 0 ) )
         {
             pstDmlCellular->ulUICCNoOfEntries = uiTotalSlots;
-            pstDmlCellular->pstUICCSlotInfo = (PCELLULAR_DML_INFO) malloc( sizeof(CELLULAR_DML_INFO) * uiTotalSlots );
+            pstDmlCellular->pstUICCSlotInfo = (PCELLULAR_UICC_SLOT_INFO) malloc( sizeof(CELLULAR_UICC_SLOT_INFO) * uiTotalSlots );
             memset(pstDmlCellular->pstUICCSlotInfo, 0, sizeof(CELLULAR_DML_INFO) * uiTotalSlots);
         }
     }

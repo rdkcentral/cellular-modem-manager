@@ -22,6 +22,7 @@
 
 #include "cellular_hal.h"
 #include <sys/time.h>
+#include <time.h>
 
 /**********************************************************************
                 STRUCTURE AND CONSTANT DEFINITIONS
@@ -30,6 +31,16 @@
 #define VALIDATE_UNKNOWN(str) (str ? str : "unknown")
 
 #define CELLULAR_HAL_LOG_FILE    "/rdklogs/logs/CellularManagerLog.txt.0"
+
+/* cellular_hal_util_PrintTime() */
+static inline void cellular_hal_util_PrintTime(char *time_value, int length)
+{
+    time_t timer;
+    struct tm* tm_info;
+    time(&timer);
+    tm_info = localtime(&timer);
+    strftime(time_value, length, "%Y-%m-%d %H:%M:%S ", tm_info);
+}
 
 #define CELLULAR_HAL_DBG_PRINT(fmt ...)     {\
                                                 FILE     *fp        = NULL;\
