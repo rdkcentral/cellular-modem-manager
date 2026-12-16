@@ -1220,7 +1220,8 @@ INT cellular_hal_mm_get_signal (CHAR *index, CellularSignalInfoStruct *radioSign
                 if( radioSignal->RSSI != 0 )
                     res = RETURN_OK;
             }
-            g_clear_object (&signal);
+            /* mm_modem_signal_peek_*() returns a non-owned signal object. */
+            signal = NULL;
         }
     }
     context_free(ctx);
