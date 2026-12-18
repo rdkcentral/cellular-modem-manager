@@ -375,7 +375,7 @@ _CELLULAR_DML_INFO
     CELLULAR_RDK_STATUS                    X_RDK_Status;
     CHAR                                   X_RDK_Model[20];
     CHAR                                   X_RDK_HardwareRevision[20];
-    CHAR                                   X_RDK_Vendor[20];
+    CHAR                                   X_RDK_Vendor[BUFLEN_64];
     CHAR                                   CurrentImageVersion[128];
     CHAR                                   FallbackImageVersion[128];
     CHAR                                   X_RDK_ControlInterface[10];

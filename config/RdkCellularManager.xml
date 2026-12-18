@@ -69,7 +69,7 @@
                 </parameter>
                 <parameter>
                     <name>X_RDK_Vendor</name>
-                    <type>string(20)</type>
+                    <type>string(64)</type>
                     <syntax>string</syntax>
                 </parameter>
                 <parameter>

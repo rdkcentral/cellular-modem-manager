@@ -359,7 +359,7 @@ typedef struct
 {
     char                          Model[20];
     char                          HardwareRevision[20];
-    char                          Vendor[20];
+    char                          Vendor[BUFLEN_64];
     char                          ControlInterface[10];
     char                          DataInterface[10];
     char                          Imei[16];
