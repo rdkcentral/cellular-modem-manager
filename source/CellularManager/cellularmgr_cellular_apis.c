@@ -61,6 +61,7 @@
 #include "msgpack.h"
 #include "base64.h"
 #include "cellularmgr_cellular_webconfig_api.h"
+#include "secure_wrapper.h"
 
 #if RBUS_BUILD_FLAG_ENABLE
 #include "cellularmgr_rbus_events.h"

@@ -38,6 +38,7 @@
 #ifdef RBUS_BUILD_FLAG_ENABLE
 
 #include "cellularmgr_rbus_events.h"
+#include "cellularmgr_sm.h"
 
 extern rbusHandle_t gBusHandle;
 char componentName[32] = "CELLULARMANAGER";

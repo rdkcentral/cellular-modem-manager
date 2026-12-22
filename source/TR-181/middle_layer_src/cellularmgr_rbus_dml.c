@@ -1359,7 +1359,7 @@ rbusError_t AvailableNetworks_Synchronize_rbus(void* ctx)
         sprintf(param_name, PLMNACCESS_AVAILABLENETWORK_TABLE, index);
         for(int i = 0; i < pstPlmnInfo->ulAvailableNetworkNoOfEntries; i++)
         {
-            PCELLULAR_PLMN_AVAILABLENETWORK_INFO *pAvailableNetworkInfo = &(pstPlmnInfo->pstAvailableNetworks[i]);
+            PCELLULAR_PLMN_AVAILABLENETWORK_INFO pAvailableNetworkInfo = &(pstPlmnInfo->pstAvailableNetworks[i]);
             if (Sample_RegisterRow(param_name, (i+1), NULL, pAvailableNetworkInfo) == RBUS_ERROR_SUCCESS)
             {
                 CcspTraceInfo(("%s-%d : Add Available Network Table:Inst(%s%d) \n", __FUNCTION__, __LINE__, param_name, (i+1)));
@@ -2039,7 +2039,7 @@ rbusError_t UiccSlot_Synchronize_rbus(void* ctx)
             ( uiTotalSlots > 0 ) )
         {
             pstDmlCellular->ulUICCNoOfEntries = uiTotalSlots;
-            pstDmlCellular->pstUICCSlotInfo = (PCELLULAR_DML_INFO) malloc( sizeof(CELLULAR_DML_INFO) * uiTotalSlots );
+            pstDmlCellular->pstUICCSlotInfo = (PCELLULAR_UICC_SLOT_INFO) malloc( sizeof(CELLULAR_UICC_SLOT_INFO) * uiTotalSlots );
             memset(pstDmlCellular->pstUICCSlotInfo, 0, sizeof(CELLULAR_DML_INFO) * uiTotalSlots);
         }
     }
@@ -2049,7 +2049,7 @@ rbusError_t UiccSlot_Synchronize_rbus(void* ctx)
     {
         for(int j = 0; j < pstDmlCellular->ulUICCNoOfEntries; j++)
         {
-            PCELLULAR_UICC_SLOT_INFO *pstSlotInfo = &(pstDmlCellular->pstUICCSlotInfo[j]);
+            PCELLULAR_UICC_SLOT_INFO pstSlotInfo = &(pstDmlCellular->pstUICCSlotInfo[j]);
             if (Sample_RegisterRow(CELLULARMGR_UICC_TABLE, (j+1), NULL, pstSlotInfo) == RBUS_ERROR_SUCCESS)
             {
                 CcspTraceInfo(("%s-%d : Add UICC Table:Inst(%s%d) \n", __FUNCTION__, __LINE__, CELLULARMGR_UICC_TABLE, (j+1)));
@@ -2063,7 +2063,7 @@ rbusError_t UiccSlot_Synchronize_rbus(void* ctx)
 
         for( i = 0; i < pstDmlCellular->ulUICCNoOfEntries; i++ )
         {
-            PCELLULAR_UICC_SLOT_INFO *pstSlotInfo = &(pstDmlCellular->pstUICCSlotInfo[i]);
+            PCELLULAR_UICC_SLOT_INFO pstSlotInfo = &(pstDmlCellular->pstUICCSlotInfo[i]);
             CellularMgr_GetUICCSlotInfo( i, pstSlotInfo );
             SetRowContext(CELLULARMGR_UICC_TABLE, (i+1), NULL, pstSlotInfo);
         }

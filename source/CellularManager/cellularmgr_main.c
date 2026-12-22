@@ -38,11 +38,15 @@
 
 
 #include "cellularmgr_ssp_internal.h"
+#include <execinfo.h>
 #include "cellularmgr_global.h"
 #include "cellularmgr_messagebus_interface.h"
 #include "ccsp_trace.h"
 #include "syscfg/syscfg.h"
 #include "webconfig_framework.h"
+#include "ccsp_base_api.h"
+#include "breakpad_wrapper.h"
+#include "ccsp/ccsp_dm_api.h"
 
 #define CELLULAR_INIT_FILE_BOOTUP "/tmp/cellularmanager_initialized_bootup"
 
