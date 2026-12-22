@@ -302,6 +302,11 @@ int CellularMgrIPReadyCBForSM( CellularIPStruct *pstIPStruct, CellularDeviceIPRe
 
     if( CELLULAR_NETWORK_IP_FAMILY_IPV4 == pstIPStruct->IPType )
     {
+        if( CELLULAR_PDP_TYPE_IPV6 == gpstCellularPolicyCtrl->enPDPTypeForSelectedProfile )
+        {
+            CcspTraceInfo(("%s - Skipping empty IPv4 info for IPv6-only PDU session\n", __FUNCTION__));
+            return RETURN_OK;
+        }
         gpstCellularPolicyCtrl->bIPv4NetworkStartInProgress = FALSE;
         gpstCellularPolicyCtrl->enNetworkIPv4IPReadyStatus  = ip_ready_status;
         if (gpstCellularPolicyCtrl->enNetworkIPv4IPReadyStatus == DEVICE_NETWORK_IP_NOT_READY){
@@ -331,6 +336,11 @@ int CellularMgrIPReadyCBForSM( CellularIPStruct *pstIPStruct, CellularDeviceIPRe
     }
     else
     {
+        if( CELLULAR_PDP_TYPE_IPV4 == gpstCellularPolicyCtrl->enPDPTypeForSelectedProfile )
+        {
+            CcspTraceInfo(("%s - Skipping empty IPv6 info for IPv4-only PDU session\n", __FUNCTION__));
+            return RETURN_OK;
+        }
         gpstCellularPolicyCtrl->bIPv6NetworkStartInProgress = FALSE;
         gpstCellularPolicyCtrl->enNetworkIPv6IPReadyStatus  = ip_ready_status;
         if (gpstCellularPolicyCtrl->enNetworkIPv6IPReadyStatus == DEVICE_NETWORK_IP_NOT_READY){
