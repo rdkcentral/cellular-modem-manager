@@ -103,6 +103,7 @@
 #define CELLULAR_SLOT_ID_UNKNOWN                  (-1)
 #define CELLULAR_PDP_CONTEXT_UNKNOWN              (-1)
 #define CELLULAR_PACKET_DATA_INVALID_HANDLE       (0xFFFFFFFF)
+#define CELLULAR_HAL_ICCID_MAX_LENGTH             (21)
 
 typedef enum _CELLULAR_RDK_DEVICETYPE
 {
@@ -317,7 +318,7 @@ typedef  struct
     CellularUICCApplication_t   Application;
     CellularUICCStatus_t        Status;
     char                        MnoName[32];
-    char                        iccid[20];
+    char                        iccid[CELLULAR_HAL_ICCID_MAX_LENGTH];
     char                        msisdn[20];
 
 } CellularUICCSlotInfoStruct;
