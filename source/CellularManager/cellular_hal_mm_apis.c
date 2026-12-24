@@ -959,16 +959,36 @@ INT cellular_hal_mm_get_prefered_access_technologies (CHAR *index, CHAR *accessT
         {
             mm_modem_get_current_modes (ctx->modem, &allowed, &preferred);
             if( preferred & MODEM_MODE_2G )
+            {
                 len += snprintf(buf+len, sizeof(buf)-len, "%s", MM_MODE_2G);
+            }
 
             if( preferred & MODEM_MODE_3G )
-                len += snprintf(buf+len, sizeof(buf)-len, ",%s", MM_MODE_3G);
+            {
+                if(len != 0)
+                {
+                    len += snprintf(buf+len, sizeof(buf)-len, ",");
+                }
+                len += snprintf(buf+len, sizeof(buf)-len, "%s", MM_MODE_3G);
+            }
 
             if( preferred & MODEM_MODE_4G )
-                len += snprintf(buf+len, sizeof(buf)-len, ",%s", MM_MODE_4G);
+            {
+                if(len != 0)
+                {
+                    len += snprintf(buf+len, sizeof(buf)-len, ",");
+                }
+                len += snprintf(buf+len, sizeof(buf)-len, "%s", MM_MODE_4G);
+            }
 
             if( preferred & MODEM_MODE_5G )
-                len += snprintf(buf+len, sizeof(buf)-len, ",%s", MM_MODE_5G);
+            {
+                if(len != 0)
+                {
+                    len += snprintf(buf+len, sizeof(buf)-len, ",");
+                }
+                len += snprintf(buf+len, sizeof(buf)-len, "%s", MM_MODE_5G);
+            }
 
             if(len)
             {
