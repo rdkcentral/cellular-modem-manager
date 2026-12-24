@@ -454,7 +454,7 @@ state_changed (MMModem                  *modem,
                 slot_status_cb( "unknown", "unknown", -1, DEVICE_SLOT_STATUS_NOT_READY );    
         }
 
-        if( new_state == MODEM_STATE_REGISTERED )
+        if(new_state < MODEM_STATE_CONNECTED)
         {
             if( networkStatusCB )
             {
